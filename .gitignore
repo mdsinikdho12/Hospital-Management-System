@@ -3,8 +3,6 @@ node_modules/
 **/node_modules/
 
 # Environment variables
-.env
-.env.*
 !.env.example
 
 # Build output
@@ -29,7 +27,6 @@ pnpm-debug.log*
 # OS and editor files
 .DS_Store
 Thumbs.db
-.vscode/
 .idea/
 
 # Temporary files
@@ -37,3 +34,4 @@ tmp/
 temp/
 *.tmp
 *.swp
+config.bat

@@ -40,7 +40,10 @@ const userSchema = new mongoose.Schema(
       enum: ['admin', 'doctor', 'patient'],
       default: 'patient',
     },
-    isActive: true,
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
   },
   { timestamps: true },
 );
@@ -50,5 +53,9 @@ userSchema.pre('save', async function () {
 
   this.password = await bcrypt.hash(this.password, 12);
 });
+
+userSchema.methods.matchPassword = function (plain) {
+  return bcrypt.compare(plain, this.password);
+};
 
 export default mongoose.model('User', userSchema);
