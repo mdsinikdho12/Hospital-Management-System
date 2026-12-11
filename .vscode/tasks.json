@@ -1,0 +1,53 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Inspect auth route file size",
+			"type": "shell",
+			"command": "bash -lc 'wc -lc server/src/routes/auth.routes.js server/src/controllers/auth.controller.js; tail -n 8 server/src/routes/auth.routes.js; grep -RInE \"\\b(require|module\\.exports|createRequire)\\b\" server/src server/seed.js || true'",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Find require in auth route",
+			"type": "shell",
+			"command": "bash -lc 'grep -nob \"require\" server/src/routes/auth.routes.js || true; grep -nob \"module.exports\" server/src/routes/auth.routes.js || true; sed -n \"1,22p\" server/src/routes/auth.routes.js | cut -c1-300'",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Scan and validate HMS source",
+			"type": "shell",
+			"command": "bash -lc 'grep -RInE \"\\brequire\\b|module\\.exports|createRequire|function [A-Za-z0-9_$]+\\$\" server/src server/seed.js || true; find server/src server/seed.js -name \"*.js\" -print0 | xargs -0 -n1 node --check'",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Start HMS backend for verification",
+			"type": "shell",
+			"command": "bash -lc 'cd server && npm start'",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Verify HMS health endpoint",
+			"type": "shell",
+			"command": "bash -lc 'curl -fsS http://127.0.0.1:5000/api/v1/health'",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Commit auth route startup fix",
+			"type": "shell",
+			"command": "bash -lc 'git add server/src/routes/auth.routes.js && git diff --cached --check && git -c commit.gpgsign=false commit --no-gpg-sign -m \"fix(auth): remove corrupt route payload\" -m \"Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\" && git --no-pager log -2 --oneline && git --no-pager status --short'",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
