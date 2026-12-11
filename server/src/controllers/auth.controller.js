@@ -83,3 +83,22 @@ export const changePassword = async (req, res, next) => {
     next(error);
   }
 };
+
+
+// get profile info 
+
+export const getProfile = async (req,res,next) =>{
+
+  try{
+    const user = await User.findById(req.user._id)
+    if(!user) return res.status(404).json({success:false,message:"user not found"})
+      res.status(200).json({success:true,user:{id:user._id,name:user.name,email:user.email,username:user.username,phone:user.phone,role:user.role}}
+    )
+  } catch(error){
+    next(error)
+  }
+
+};
+
+
+
